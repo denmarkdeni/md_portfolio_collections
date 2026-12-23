@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Deni — Python Full Stack Developer specializing in Python, Django, React, JavaScript, MySQL, HTML, CSS, and Git. Portfolio featuring interactive projects, experience, and skills." />
+  <meta name="keywords" content="Deni, Python Full Stack Developer, Django, React, JavaScript, MySQL, HTML, CSS, Git, Web Developer Portfolio" />
+  <meta name="author" content="Deni" />
+  <meta name="theme-color" content="#070d19" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f8fc" media="(prefers-color-scheme: light)" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Deni | Python Full Stack Developer" />
+  <meta property="og:description" content="Interactive portfolio of Deni — building clean, scalable full-stack web applications with Python, Django, React, and MySQL." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Deni | Python Full Stack Developer" />
+  <meta name="twitter:description" content="Python Full Stack Developer portfolio featuring projects, skills, experience, and contact details." />
+
+  <title>Deni | Python Full Stack Developer</title>
+
+  <!-- Inline SVG crystal favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237dd3fc'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='32,4 56,22 46,60 18,60 8,22' fill='url(%23g)'/%3E%3Cpolygon points='32,4 56,22 32,30' fill='%23ffffff' fill-opacity='0.35'/%3E%3Cpolygon points='32,30 46,60 18,60' fill='%230c4a6e' fill-opacity='0.35'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts CDN: improves display/body/code typography hierarchy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Apply saved or system theme before paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Ambient background gradient mesh -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb orb-1"></span>
+    <span class="ambient-orb orb-2"></span>
+    <span class="ambient-orb orb-3"></span>
+  </div>
+
+  <!-- Custom crystal cursor layers (active only on fine-pointer desktop, non-reduced-motion) -->
+  <canvas id="cursor-trail" class="cursor-trail" aria-hidden="true"></canvas>
+  <div id="crystal-cursor" class="crystal-cursor" aria-hidden="true">
+    <span class="cursor-ring"></span>
+    <svg class="cursor-gem" viewBox="0 0 32 32" width="28" height="28" fill="none">
+      <polygon class="gem-body" points="16,2 27,12 22,30 10,30 5,12" />
+      <polygon class="gem-facet-light" points="16,2 27,12 16,15" />
+      <polygon class="gem-facet-mid" points="16,2 16,15 5,12" />
+      <polygon class="gem-facet-dark" points="16,15 22,30 10,30" />
+      <line class="gem-edge" x1="16" y1="2" x2="16" y2="15" />
+      <line class="gem-edge" x1="5" y1="12" x2="16" y2="15" />
+      <line class="gem-edge" x1="27" y1="12" x2="16" y2="15" />
+      <line class="gem-edge" x1="16" y1="15" x2="10" y2="30" />
+      <line class="gem-edge" x1="16" y1="15" x2="22" y2="30" />
+    </svg>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Deni — Home">
+        <svg class="brand-gem" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <polygon points="16,2 28,11 23,30 9,30 4,11" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          <polygon points="16,2 28,11 16,15" fill="currentColor" fill-opacity="0.55" />
+          <polygon points="16,15 23,30 9,30" fill="currentColor" fill-opacity="0.32" />
+        </svg>
+        <span class="brand-text">Deni<span class="accent-dot">.</span></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+          <li><a href="#certifications" class="nav-link" data-section="certifications">Certifications</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          aria-pressed="false"
+          title="Switch theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="assets/resume.pdf" class="btn btn-sm btn-outline nav-resume-btn" download="Deni-Resume.pdf">
+          Resume
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="#about" class="mobile-nav-link" data-section="about">About</a></li>
+          <li><a href="#skills" class="mobile-nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#experience" class="mobile-nav-link" data-section="experience">Experience</a></li>
+          <li><a href="#projects" class="mobile-nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#education" class="mobile-nav-link" data-section="education">Education</a></li>
+          <li><a href="#certifications" class="mobile-nav-link" data-section="certifications">Certifications</a></li>
+          <li><a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a></li>
+          <li>
+            <a href="assets/resume.pdf" class="btn btn-primary btn-full" download="Deni-Resume.pdf">
+              Download Resume
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-row">
+            <span class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              Open to Full-Stack Opportunities
+            </span>
+            <span class="demo-pill" title="Bio, experience, projects, education, and certifications contain marked demo content">Demo Content Marked</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title">
+            Hi, I’m <span class="text-gradient">Deniston</span>.
+          </h1>
+
+          <p class="hero-role" aria-live="polite">
+            <span id="typing-role">Python Full Stack Developer</span><span class="typing-caret" aria-hidden="true">|</span>
+          </p>
+
+          <p class="hero-summary">
+            I design and build reliable, fast web applications from database architecture to crisp user interfaces — powered by <strong>Python</strong>, <strong>Django</strong>, <strong>React</strong>, and <strong>MySQL</strong>.
+            <span class="inline-demo-note">(Demo intro)</span>
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="assets/resume.pdf" class="btn btn-outline" download="Deni-Resume.pdf">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+          </div>
+
+          <div class="hero-contact-strip">
+            <a href="mailto:deni@email.com" class="strip-link" aria-label="Email deni@email.com">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-10 6L2 7"></path>
+              </svg>
+              <span>deni@email.com</span>
+            </a>
+            <a href="tel:+919876543223" class="strip-link" aria-label="Call +91 9876543223">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.19a2 2 0 0 1 2.11-.45c.84.29 1.72.5 2.62.62A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>+91 9876543223</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Profile Photo with 3D Tilt & Crystal Frame -->
+        <div class="hero-visual reveal" style="--delay: 120ms;">
+          <div class="photo-stage">
+            <div class="photo-halo" aria-hidden="true"></div>
+            <div class="profile-tilt-card glass-card" data-tilt data-tilt-max="12">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="crystal-corner corner-tl" aria-hidden="true"></div>
+              <div class="crystal-corner corner-tr" aria-hidden="true"></div>
+              <div class="crystal-corner corner-bl" aria-hidden="true"></div>
+              <div class="crystal-corner corner-br" aria-hidden="true"></div>
+
+              <div class="profile-frame">
+                <img
+                  id="profile-photo"
+                  src="assets/profile.jpg"
+                  alt="Portrait of Deni, Python Full Stack Developer"
+                  width="420"
+                  height="460"
+                  decoding="async"
+                />
+                <div class="profile-placeholder" id="profile-placeholder" hidden aria-hidden="true">
+                  <span class="placeholder-monogram">D</span>
+                  <span class="placeholder-label">Add assets/profile.jpg</span>
+                </div>
+              </div>
+
+              <div class="floating-chip chip-top" data-depth="32">
+                <span class="chip-dot"></span>
+                Python · Django
+              </div>
+              <div class="floating-chip chip-bottom" data-depth="36">
+                <span class="chip-dot"></span>
+                React · MySQL
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Metrics Strip -->
+      <div class="container hero-stats reveal" style="--delay: 200ms;" aria-label="Career highlights (demo metrics)">
+        <div class="stat-item glass-card">
+          <div class="stat-value">
+            <span class="counter" data-target="3" data-suffix="+">3+</span>
+          </div>
+          <p class="stat-label">Years Building Web Apps</p>
+          <span class="demo-tag-inline">Demo</span>
+        </div>
+        <div class="stat-item glass-card">
+          <div class="stat-value">
+            <span class="counter" data-target="18" data-suffix="+">18+</span>
+          </div>
+          <p class="stat-label">Completed Projects</p>
+          <span class="demo-tag-inline">Demo</span>
+        </div>
+        <div class="stat-item glass-card">
+          <div class="stat-value">
+            <span class="counter" data-target="25" data-suffix="+">25+</span>
+          </div>
+          <p class="stat-label">REST APIs Delivered</p>
+          <span class="demo-tag-inline">Demo</span>
+        </div>
+        <div class="stat-item glass-card">
+          <div class="stat-value">
+            <span class="counter" data-target="99" data-suffix="%">99%</span>
+          </div>
+          <p class="stat-label">Client Satisfaction</p>
+          <span class="demo-tag-inline">Demo</span>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 · About Me</span>
+          <h2 id="about-heading" class="section-title">Crafting full-stack software with clarity &amp; precision</h2>
+          <p class="section-subtitle">
+            Realistic demo biography and personal bio data — marked for easy replacement with your real details.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-card about-bio tilt-card reveal" data-tilt data-tilt-max="6">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="card-top-row">
+              <h3>Developer Story</h3>
+              <span class="badge badge-demo">Demo Bio</span>
+            </div>
+            <p>
+              I’m Deni, a passionate <strong>Python Full Stack Developer</strong> based in Chennai, India, focused on turning complex workflows into clean, dependable web applications. I enjoy working across the entire stack — designing normalized <strong>MySQL</strong> schemas, writing maintainable <strong>Django</strong> APIs, and crafting responsive <strong>React</strong> interfaces.
+            </p>
+            <p>
+              My approach blends strong backend engineering fundamentals with thoughtful visual design and accessibility. Whether optimizing a slow SQL query, structuring reusable components, or collaborating through <strong>Git</strong> workflows, I care deeply about code clarity and user experience.
+            </p>
+
+            <div class="about-pillars">
+              <div class="pillar">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                </span>
+                <div>
+                  <h4>Scalable Architecture</h4>
+                  <p>Modular Django apps &amp; clean REST contracts.</p>
+                </div>
+              </div>
+              <div class="pillar">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 21V9"></path></svg>
+                </span>
+                <div>
+                  <h4>Refined UI/UX</h4>
+                  <p>Responsive, accessible interfaces in React &amp; CSS.</p>
+                </div>
+              </div>
+              <div class="pillar">
+                <span class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                </span>
+                <div>
+                  <h4>Data Integrity</h4>
+                  <p>Indexed MySQL queries and safe transactions.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="glass-card bio-data-card tilt-card reveal" style="--delay: 100ms;" data-tilt data-tilt-max="6" aria-label="Personal bio data">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="card-top-row">
+              <h3>Bio Data</h3>
+              <span class="badge badge-demo">Demo Fields</span>
+            </div>
+
+            <dl class="bio-list">
+              <div class="bio-row">
+                <dt>Full Name</dt>
+                <dd>Deni <span class="mini-note">(Confirmed)</span></dd>
+              </div>
+              <div class="bio-row">
+                <dt>Role</dt>
+                <dd>Python Full Stack Developer</dd>
+              </div>
+              <div class="bio-row">
+                <dt>Date of Birth</dt>
+                <dd>14 August 2001 <span class="mini-note">(Demo)</span></dd>
+              </div>
+              <div class="bio-row">
+                <dt>Location</dt>
+                <dd>Chennai, Tamil Nadu, India <span class="mini-note">(Demo)</span></dd>
+              </div>
+              <div class="bio-row">
+                <dt>Email</dt>
+                <dd><a href="mailto:deni@email.com">deni@email.com</a></dd>
+              </div>
+              <div class="bio-row">
+                <dt>Phone</dt>
+                <dd><a href="tel:+919876543223">+91 9876543223</a></dd>
+              </div>
+              <div class="bio-row">
+                <dt>Languages</dt>
+                <dd>English, Tamil <span class="mini-note">(Demo)</span></dd>
+              </div>
+              <div class="bio-row">
+                <dt>Work Mode</dt>
+                <dd>Remote · Hybrid · On-site <span class="mini-note">(Demo)</span></dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 · Technical Skills</span>
+          <h2 id="skills-heading" class="section-title">Core stack &amp; engineering toolkit</h2>
+          <p class="section-subtitle">
+            Proficiency percentages are illustrative demo values — adjust them in <code>index.html</code> to match your confidence levels.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="glass-card skill-card tilt-card reveal" data-tilt data-tilt-max="9">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-head">
+              <span class="skill-badge-icon" aria-hidden="true">Py</span>
+              <div>
+                <h3>Python</h3>
+                <span class="skill-cat">Backend &amp; Automation</span>
+              </div>
+              <span class="skill-pct">92%</span>
+            </div>
+            <p class="skill-desc">Clean OOP design, scripting, data processing, REST services, and pytest workflows.</p>
+            <div class="skill-meter" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="Python proficiency (demo)">
+              <span class="skill-fill" style="--level: 0.92;"></span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card tilt-card reveal" style="--delay: 50ms;" data-tilt data-tilt-max="9">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-head">
+              <span class="skill-badge-icon" aria-hidden="true">Dj</span>
+              <div>
+                <h3>Django</h3>
+                <span class="skill-cat">Full-Stack Framework</span>
+              </div>
+              <span class="skill-pct">90%</span>
+            </div>
+            <p class="skill-desc">ORM modeling, authentication, Django REST Framework APIs, signals, and admin customization.</p>
+            <div class="skill-meter" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Django proficiency (demo)">
+              <span class="skill-fill" style="--level: 0.90;"></span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card tilt-card reveal" style="--delay: 100ms;" data-tilt data-tilt-max="9">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-head">
+              <span class="skill-badge-icon" aria-hidden="true">H5</span>
+              <div>
+                <h3>HTML</h3>
+                <span class="skill-cat">Semantic Markup</span>
+              </div>
+              <span class="skill-pct">94%</span>
+            </div>
+            <p class="skill-desc">Accessible semantic structure, SEO metadata, forms, ARIA landmarks, and clean document flow.</p>
+            <div class="skill-meter" role="progressbar" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100" aria-label="HTML proficiency (demo)">
+              <span class="skill-fill" style="--level: 0.94;"></span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card tilt-card reveal" style="--delay: 150ms;" data-tilt data-tilt-max="9">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-head">
+              <span class="skill-badge-icon" aria-hidden="true">C3</span>
+              <div>
+                <h3>CSS</h3>
+                <span class="skill-cat">Styling &amp; Motion</span>
+              </div>
+              <span class="skill-pct">90%</span>
+            </div>
+            <p class="skill-desc">CSS Grid, Flexbox, custom properties, responsive typography, glassmorphism, and GPU-safe animations.</p>
+            <div class="skill-meter" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="CSS proficiency (demo)">
+              <span class="skill-fill" style="--level: 0.90;"></span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card tilt-card reveal" data-tilt data-tilt-max="9">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-head">
+              <span class="skill-badge-icon" aria-hidden="true">JS</span>
+              <div>
+                <h3>JavaScript</h3>
+                <span class="skill-cat">Interactive Web</span>
+              </div>
+              <span class="skill-pct">88%</span>
+            </div>
+            <p class="skill-desc">Modern ES6+, async/await, Fetch API, DOM engineering, state handling, and browser APIs.</p>
+            <div class="skill-meter" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript proficiency (demo)">
+              <span class="skill-fill" style="--level: 0.88;"></span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card tilt-card reveal" style="--delay: 50ms;" data-tilt data-tilt-max="9">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-head">
+              <span class="skill-badge-icon" aria-hidden="true">Re</span>
+              <div>
+                <h3>React</h3>
+                <span class="skill-cat">UI Architecture</span>
+              </div>
+              <span class="skill-pct">86%</span>
+            </div>
+            <p class="skill-desc">Component composition, hooks, routing, API state synchronization, and responsive dashboards.</p>
+            <div class="skill-meter" role="progressbar" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100" aria-label="React proficiency (demo)">
+              <span class="skill-fill" style="--level: 0.86;"></span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card tilt-card reveal" style="--delay: 100ms;" data-tilt data-tilt-max="9">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-head">
+              <span class="skill-badge-icon" aria-hidden="true">SQL</span>
+              <div>
+                <h3>MySQL</h3>
+                <span class="skill-cat">Relational Data</span>
+              </div>
+              <span class="skill-pct">87%</span>
+            </div>
+            <p class="skill-desc">Schema normalization, joins, indexing, stored procedures, migrations, and query tuning.</p>
+            <div class="skill-meter" role="progressbar" aria-valuenow="87" aria-valuemin="0" aria-valuemax="100" aria-label="MySQL proficiency (demo)">
+              <span class="skill-fill" style="--level: 0.87;"></span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card tilt-card reveal" style="--delay: 150ms;" data-tilt data-tilt-max="9">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="skill-head">
+              <span class="skill-badge-icon" aria-hidden="true">Git</span>
+              <div>
+                <h3>Git</h3>
+                <span class="skill-cat">Version Control</span>
+              </div>
+              <span class="skill-pct">89%</span>
+            </div>
+            <p class="skill-desc">Branching strategies, pull-request reviews, conflict resolution, release tagging, and CI basics.</p>
+            <div class="skill-meter" role="progressbar" aria-valuenow="89" aria-valuemin="0" aria-valuemax="100" aria-label="Git proficiency (demo)">
+              <span class="skill-fill" style="--level: 0.89;"></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="stack-cloud reveal" aria-label="Additional familiar tools (demo)">
+          <span class="stack-cloud-label">Also working with <span class="mini-note">(Demo)</span>:</span>
+          <span class="tag-pill">Django REST Framework</span>
+          <span class="tag-pill">JSON &amp; REST APIs</span>
+          <span class="tag-pill">JWT Auth</span>
+          <span class="tag-pill">Postman</span>
+          <span class="tag-pill">GitHub Actions</span>
+          <span class="tag-pill">Linux CLI</span>
+          <span class="tag-pill">Responsive Design</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline Section -->
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03 · Experience</span>
+          <h2 id="experience-heading" class="section-title">Career timeline</h2>
+          <p class="section-subtitle">
+            All roles, organizations, and achievements below are realistic <strong>demo data</strong> — replace them with your actual work history.
+          </p>
+        </div>
+
+        <ol class="timeline" aria-label="Work experience timeline (demo data)">
+          <li class="timeline-item reveal">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <article class="glass-card timeline-card tilt-card" data-tilt data-tilt-max="5">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="timeline-meta">
+                <time datetime="2025-01">Jan 2025 – Present</time>
+                <span class="badge badge-demo">Demo Data</span>
+              </div>
+              <h3>Python Full Stack Developer</h3>
+              <p class="timeline-org">Apex Cloud Systems · Chennai (Hybrid)</p>
+              <ul class="timeline-points">
+                <li>Architected and maintained multi-tenant Django REST APIs paired with a modular React admin console.</li>
+                <li>Optimized MySQL composite indexes and query joins, cutting average dashboard response times by 42%.</li>
+                <li>Introduced structured Git PR templates, automated linting, and reusable UI design tokens across the team.</li>
+              </ul>
+              <div class="chip-row">
+                <span class="chip">Python</span>
+                <span class="chip">Django</span>
+                <span class="chip">React</span>
+                <span class="chip">MySQL</span>
+                <span class="chip">Git</span>
+              </div>
+            </article>
+          </li>
+
+          <li class="timeline-item reveal" style="--delay: 80ms;">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <article class="glass-card timeline-card tilt-card" data-tilt data-tilt-max="5">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="timeline-meta">
+                <time datetime="2023-06">Jun 2023 – Dec 2024</time>
+                <span class="badge badge-demo">Demo Data</span>
+              </div>
+              <h3>Junior Django Developer</h3>
+              <p class="timeline-org">Nexora Digital Labs · Chennai</p>
+              <ul class="timeline-points">
+                <li>Built role-based authentication, invoice PDF export services, and inventory tracking modules in Django.</li>
+                <li>Converted Figma designs into accessible HTML, CSS, and vanilla JavaScript interfaces with mobile-first layouts.</li>
+                <li>Managed relational database migrations and wrote scheduled Python scripts for daily reporting syncs.</li>
+              </ul>
+              <div class="chip-row">
+                <span class="chip">Django</span>
+                <span class="chip">HTML</span>
+                <span class="chip">CSS</span>
+                <span class="chip">JavaScript</span>
+                <span class="chip">MySQL</span>
+              </div>
+            </article>
+          </li>
+
+          <li class="timeline-item reveal" style="--delay: 140ms;">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <article class="glass-card timeline-card tilt-card" data-tilt data-tilt-max="5">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="timeline-meta">
+                <time datetime="2022-12">Dec 2022 – May 2023</time>
+                <span class="badge badge-demo">Demo Data</span>
+              </div>
+              <h3>Web Development Intern</h3>
+              <p class="timeline-org">BrightStack Solutions · Remote</p>
+              <ul class="timeline-points">
+                <li>Assisted in refactoring front-end forms, client-side validation, and reusable React card components.</li>
+                <li>Collaborated with senior developers via Git branching, code reviews, and issue tracking workflows.</li>
+              </ul>
+              <div class="chip-row">
+                <span class="chip">React</span>
+                <span class="chip">JavaScript</span>
+                <span class="chip">Git</span>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Projects Section with Category Filter -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 · Selected Work</span>
+          <h2 id="projects-heading" class="section-title">Featured projects</h2>
+          <p class="section-subtitle">
+            Filter by category to explore <strong>demo projects</strong> built around Python, Django, React, MySQL, and modern web standards.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All <span class="filter-count">6</span></button>
+          <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false">Full Stack <span class="filter-count">3</span></button>
+          <button type="button" class="filter-btn" data-filter="backend" aria-pressed="false">Backend <span class="filter-count">2</span></button>
+          <button type="button" class="filter-btn" data-filter="frontend" aria-pressed="false">Frontend <span class="filter-count">1</span></button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <article class="glass-card project-card tilt-card reveal" data-category="fullstack" data-tilt data-tilt-max="8" data-project-id="inventory-suite">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="project-thumb thumb-prism" aria-hidden="true">
+              <div class="thumb-ui">
+                <span class="thumb-bar"></span>
+                <div class="thumb-cards">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="thumb-chart">
+                  <i style="height:40%"></i><i style="height:68%"></i><i style="height:52%"></i><i style="height:88%"></i><i style="height:74%"></i>
+                </div>
+              </div>
+              <span class="thumb-badge">Full Stack</span>
+            </div>
+            <div class="project-body">
+              <div class="card-top-row">
+                <h3>StockPulse ERP</h3>
+                <span class="badge badge-demo">Demo</span>
+              </div>
+              <p>Multi-warehouse inventory and purchase order platform featuring live stock alerts, role-based access, and GST invoice exports.</p>
+              <div class="chip-row">
+                <span class="chip">Django</span>
+                <span class="chip">React</span>
+                <span class="chip">MySQL</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary project-detail-btn" data-project="inventory-suite">View Details</button>
+                <a href="https://github.com/example/stockpulse-erp" class="btn btn-sm btn-ghost" target="_blank" rel="noopener noreferrer" aria-label="Demo source link for StockPulse ERP">GitHub (Demo)</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card project-card tilt-card reveal" style="--delay: 60ms;" data-category="fullstack" data-tilt data-tilt-max="8" data-project-id="learn-hub">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="project-thumb thumb-grid" aria-hidden="true">
+              <div class="thumb-ui">
+                <span class="thumb-bar"></span>
+                <div class="thumb-split">
+                  <span class="thumb-side"></span>
+                  <div class="thumb-lines">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+              <span class="thumb-badge">Full Stack</span>
+            </div>
+            <div class="project-body">
+              <div class="card-top-row">
+                <h3>StudyForge LMS</h3>
+                <span class="badge badge-demo">Demo</span>
+              </div>
+              <p>Cohort-based learning portal with lesson progress tracking, timed aptitude quizzes, instructor feedback, and attendance analytics.</p>
+              <div class="chip-row">
+                <span class="chip">Python</span>
+                <span class="chip">Django</span>
+                <span class="chip">React</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary project-detail-btn" data-project="learn-hub">View Details</button>
+                <a href="https://github.com/example/studyforge-lms" class="btn btn-sm btn-ghost" target="_blank" rel="noopener noreferrer" aria-label="Demo source link for StudyForge LMS">GitHub (Demo)</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card project-card tilt-card reveal" style="--delay: 120ms;" data-category="backend" data-tilt data-tilt-max="8" data-project-id="payflow-api">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="project-thumb thumb-nodes" aria-hidden="true">
+              <div class="thumb-ui thumb-code-view">
+                <span>GET /api/v1/ledger</span>
+                <span>200 OK · 38ms</span>
+                <span>{ status: "verified" }</span>
+              </div>
+              <span class="thumb-badge">Backend</span>
+            </div>
+            <div class="project-body">
+              <div class="card-top-row">
+                <h3>PayLedger API</h3>
+                <span class="badge badge-demo">Demo</span>
+              </div>
+              <p>High-reliability billing and transaction REST API with idempotent webhooks, JWT auth, rate limiting, and audit logs.</p>
+              <div class="chip-row">
+                <span class="chip">Python</span>
+                <span class="chip">Django</span>
+                <span class="chip">MySQL</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary project-detail-btn" data-project="payflow-api">View Details</button>
+                <a href="https://github.com/example/payledger-api" class="btn btn-sm btn-ghost" target="_blank" rel="noopener noreferrer" aria-label="Demo source link for PayLedger API">GitHub (Demo)</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card project-card tilt-card reveal" data-category="fullstack" data-tilt data-tilt-max="8" data-project-id="clinic-desk">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="project-thumb thumb-wave" aria-hidden="true">
+              <div class="thumb-ui">
+                <span class="thumb-bar"></span>
+                <div class="thumb-calendar">
+                  <span></span><span></span><span></span><span></span>
+                  <span class="active-cell"></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <span class="thumb-badge">Full Stack</span>
+            </div>
+            <div class="project-body">
+              <div class="card-top-row">
+                <h3>CareQueue Scheduler</h3>
+                <span class="badge badge-demo">Demo</span>
+              </div>
+              <p>Clinic appointment booking app with real-time slot conflict checks, patient history cards, and automated email reminders.</p>
+              <div class="chip-row">
+                <span class="chip">Django</span>
+                <span class="chip">JavaScript</span>
+                <span class="chip">MySQL</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary project-detail-btn" data-project="clinic-desk">View Details</button>
+                <a href="https://github.com/example/carequeue-scheduler" class="btn btn-sm btn-ghost" target="_blank" rel="noopener noreferrer" aria-label="Demo source link for CareQueue Scheduler">GitHub (Demo)</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card project-card tilt-card reveal" style="--delay: 60ms;" data-category="backend" data-tilt data-tilt-max="8" data-project-id="log-sentinel">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="project-thumb thumb-radar" aria-hidden="true">
+              <div class="thumb-ui thumb-code-view">
+                <span>$ sync_worker --batch</span>
+                <span>records: 12,480 OK</span>
+                <span>latency: 1.4s avg</span>
+              </div>
+              <span class="thumb-badge">Backend</span>
+            </div>
+            <div class="project-body">
+              <div class="card-top-row">
+                <h3>CronWatch CLI</h3>
+                <span class="badge badge-demo">Demo</span>
+              </div>
+              <p>Python automation service for monitoring scheduled SQL backups, validating file checksums, and dispatching failure digests.</p>
+              <div class="chip-row">
+                <span class="chip">Python</span>
+                <span class="chip">MySQL</span>
+                <span class="chip">Git</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary project-detail-btn" data-project="log-sentinel">View Details</button>
+                <a href="https://github.com/example/cronwatch-cli" class="btn btn-sm btn-ghost" target="_blank" rel="noopener noreferrer" aria-label="Demo source link for CronWatch CLI">GitHub (Demo)</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card project-card tilt-card reveal" style="--delay: 120ms;" data-category="frontend" data-tilt data-tilt-max="8" data-project-id="aurora-board">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="project-thumb thumb-facet" aria-hidden="true">
+              <div class="thumb-ui">
+                <span class="thumb-bar"></span>
+                <div class="thumb-kanban">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+              <span class="thumb-badge">Frontend</span>
+            </div>
+            <div class="project-body">
+              <div class="card-top-row">
+                <h3>SprintGlass UI</h3>
+                <span class="badge badge-demo">Demo</span>
+              </div>
+              <p>Accessible Kanban task board built with React, keyboard navigation, dark/light theme tokens, and local persistence.</p>
+              <div class="chip-row">
+                <span class="chip">React</span>
+                <span class="chip">HTML</span>
+                <span class="chip">CSS</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-sm btn-primary project-detail-btn" data-project="aurora-board">View Details</button>
+                <a href="https://github.com/example/sprintglass-ui" class="btn btn-sm btn-ghost" target="_blank" rel="noopener noreferrer" aria-label="Demo source link for SprintGlass UI">GitHub (Demo)</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="empty-filter-msg" id="empty-filter-msg" hidden>No projects found in this category.</p>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">05 · Education</span>
+          <h2 id="education-heading" class="section-title">Academic foundation</h2>
+          <p class="section-subtitle">
+            Academic records below are <strong>demo entries</strong> — update institution names, years, and scores with your own.
+          </p>
+        </div>
+
+        <div class="edu-grid">
+          <article class="glass-card edu-card tilt-card reveal" data-tilt data-tilt-max="6">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="card-top-row">
+              <span class="edu-year">2019 – 2023</span>
+              <span class="badge badge-demo">Demo Data</span>
+            </div>
+            <h3>B.E. in Computer Science &amp; Engineering</h3>
+            <p class="edu-school">Anna University Affiliated College · Chennai</p>
+            <p class="edu-desc">Core coursework in Data Structures, Database Management Systems (SQL), Web Technologies, Operating Systems, and Software Engineering.</p>
+            <div class="edu-score">CGPA: 8.6 / 10 <span class="mini-note">(Demo)</span></div>
+          </article>
+
+          <article class="glass-card edu-card tilt-card reveal" style="--delay: 90ms;" data-tilt data-tilt-max="6">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="card-top-row">
+              <span class="edu-year">2017 – 2019</span>
+              <span class="badge badge-demo">Demo Data</span>
+            </div>
+            <h3>Higher Secondary Certificate (Computer Science)</h3>
+            <p class="edu-school">St. Xavier’s Higher Secondary School · Tamil Nadu</p>
+            <p class="edu-desc">Focused on Mathematics, Physics, and Computer Science fundamentals with hands-on programming lab work.</p>
+            <div class="edu-score">Score: 91% <span class="mini-note">(Demo)</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="section" id="certifications" aria-labelledby="certifications-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">06 · Certifications</span>
+          <h2 id="certifications-heading" class="section-title">Verified learning &amp; credentials</h2>
+          <p class="section-subtitle">
+            All certificates and credential IDs below are realistic <strong>demo placeholders</strong>.
+          </p>
+        </div>
+
+        <div class="cert-grid">
+          <article class="glass-card cert-card tilt-card reveal" data-tilt data-tilt-max="8">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="cert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>
+            </div>
+            <div class="card-top-row">
+              <span class="cert-issuer">Coursera (Demo)</span>
+              <span class="cert-year">2025</span>
+            </div>
+            <h3>Python &amp; Django Full Stack Specialization</h3>
+            <p class="cert-id">ID: DEMO-PYDJ-8841</p>
+          </article>
+
+          <article class="glass-card cert-card tilt-card reveal" style="--delay: 60ms;" data-tilt data-tilt-max="8">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="cert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <div class="card-top-row">
+              <span class="cert-issuer">Meta (Demo)</span>
+              <span class="cert-year">2024</span>
+            </div>
+            <h3>Front-End Developer with React</h3>
+            <p class="cert-id">ID: DEMO-REACT-4209</p>
+          </article>
+
+          <article class="glass-card cert-card tilt-card reveal" style="--delay: 120ms;" data-tilt data-tilt-max="8">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="cert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+            </div>
+            <div class="card-top-row">
+              <span class="cert-issuer">Oracle / Udemy (Demo)</span>
+              <span class="cert-year">2024</span>
+            </div>
+            <h3>MySQL Database Design &amp; Optimization</h3>
+            <p class="cert-id">ID: DEMO-MYSQL-7315</p>
+          </article>
+
+          <article class="glass-card cert-card tilt-card reveal" style="--delay: 180ms;" data-tilt data-tilt-max="8">
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="cert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" y1="9" x2="6" y2="21"></line></svg>
+            </div>
+            <div class="card-top-row">
+              <span class="cert-issuer">GitHub (Demo)</span>
+              <span class="cert-year">2023</span>
+            </div>
+            <h3>Git Version Control &amp; Team Workflows</h3>
+            <p class="cert-id">ID: DEMO-GIT-1952</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">07 · Contact</span>
+          <h2 id="contact-heading" class="section-title">Let’s build something remarkable</h2>
+          <p class="section-subtitle">
+            Reach out directly or compose an email using the form below — since this is a static site with no backend, submitting opens your email app with everything pre-filled.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="glass-card contact-item tilt-card" data-tilt data-tilt-max="6">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg>
+              </span>
+              <div class="contact-meta">
+                <span class="contact-label">Email</span>
+                <a href="mailto:deni@email.com" class="contact-value">deni@email.com</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="deni@email.com" aria-label="Copy email address">Copy</button>
+            </div>
+
+            <div class="glass-card contact-item tilt-card" data-tilt data-tilt-max="6">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.19a2 2 0 0 1 2.11-.45c.84.29 1.72.5 2.62.62A2 2 0 0 1 22 16.92z"></path></svg>
+              </span>
+              <div class="contact-meta">
+                <span class="contact-label">Phone</span>
+                <a href="tel:+919876543223" class="contact-value">+91 9876543223</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="+91 9876543223" aria-label="Copy phone number">Copy</button>
+            </div>
+
+            <div class="glass-card contact-item tilt-card" data-tilt data-tilt-max="6">
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </span>
+              <div class="contact-meta">
+                <span class="contact-label">Location <span class="mini-note">(Demo)</span></span>
+                <span class="contact-value">Chennai, Tamil Nadu, India</span>
+              </div>
+            </div>
+
+            <div class="glass-card resume-cta-card">
+              <div>
+                <h3>Prefer a PDF summary?</h3>
+                <p>Grab a copy of the attached resume file from <code>assets/resume.pdf</code>.</p>
+              </div>
+              <a href="assets/resume.pdf" class="btn btn-outline" download="Deni-Resume.pdf">
+                Download Resume
+              </a>
+            </div>
+          </div>
+
+          <form class="glass-card contact-form reveal" style="--delay: 100ms;" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-name">Your Name</label>
+                <input type="text" id="contact-name" name="name" placeholder="e.g. Priya Sharma" autocomplete="name" required aria-describedby="error-name" />
+                <span class="field-error" id="error-name" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Your Email</label>
+                <input type="email" id="contact-email" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="error-email" />
+                <span class="field-error" id="error-email" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-subject">Subject</label>
+              <input type="text" id="contact-subject" name="subject" placeholder="Full-stack role / Project inquiry" required aria-describedby="error-subject" />
+              <span class="field-error" id="error-subject" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="5" placeholder="Tell me about your project, role, or timeline..." required aria-describedby="error-message"></textarea>
+              <span class="field-error" id="error-message" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+              <span>Open Email Draft</span>
+            </button>
+
+            <p class="form-hint">
+              No backend is connected. Clicking <strong>Open Email Draft</strong> validates your input and launches your default email client addressed to <code>deni@email.com</code>.
+            </p>
+
+            <div class="form-notice" id="form-notice" role="status" aria-live="polite" hidden>
+              <p id="form-notice-text"></p>
+              <a id="mailto-fallback" class="mailto-fallback-link" href="mailto:deni@email.com">Click here if your email app did not open automatically</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel glass-card">
+      <button type="button" class="icon-btn modal-close" id="modal-close" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="card-top-row modal-meta">
+        <span class="badge" id="modal-category">Category</span>
+        <span class="badge badge-demo">Demo Project</span>
+      </div>
+      <h3 id="modal-title" class="modal-title">Project Title</h3>
+      <p id="modal-summary" class="modal-summary"></p>
+      <h4 class="modal-subhead">Key Highlights</h4>
+      <ul id="modal-highlights" class="timeline-points"></ul>
+      <h4 class="modal-subhead">Stack</h4>
+      <div id="modal-tech" class="chip-row"></div>
+      <div class="modal-actions">
+        <a id="modal-repo" href="https://github.com/example" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Demo Repo</a>
+        <button type="button" class="btn btn-outline" id="modal-done">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <svg class="brand-gem" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+            <polygon points="16,2 28,11 23,30 9,30 4,11" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <polygon points="16,2 28,11 16,15" fill="currentColor" fill-opacity="0.55" />
+          </svg>
+          <span class="brand-text">Deni<span class="accent-dot">.</span></span>
+        </a>
+        <p class="footer-note">Python Full Stack Developer · Items labeled <strong>Demo</strong> contain placeholder bio/career data.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="footer-bottom">
+        <p>© 2026 Deni. Built with semantic HTML, modern CSS, and vanilla JavaScript.</p>
+        <a href="#home" class="back-to-top" aria-label="Back to top">
+          <span>Back to top</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
